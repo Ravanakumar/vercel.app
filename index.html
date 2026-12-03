@@ -214,7 +214,12 @@ section.sec{padding-block:110px 0}
 .sec-head p{color:var(--muted)}
 
 /* about: scroll-lit text */
-.about p{font-size:clamp(1.25rem,2.6vw,1.75rem);font-weight:600;line-height:1.5;max-width:30em;margin-bottom:28px}
+.about .ab-lead{font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:700;line-height:1.45;color:#E6EEF8;margin:0;max-width:34em}
+.about .hl{color:var(--cyan);text-shadow:0 0 14px var(--glow)}
+.about .ab-p .hl{text-shadow:0 0 10px rgba(22,200,245,.35)}
+.ab-line{width:90px;height:2px;margin:30px 0;background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 8px rgba(22,200,245,.6)}
+.about .ab-p{font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.75;color:#C9D5E6;margin:0 0 24px;font-weight:400;max-width:46em}
+.about .ab-note{font-size:clamp(.92rem,1.1vw,1.02rem);color:#8C9AB0;line-height:1.7;margin:0;max-width:52em}
 .about .w{color:#3A4860;transition:color .35s}
 .about .w.lit{color:#DCE6F3}
 .about .w.hl.lit{color:var(--cyan);text-shadow:0 0 14px var(--glow)}
@@ -427,9 +432,12 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     <div class="pframe rv pf" id="pframe"><img src="photo.jpg" alt="Vijayakumar B" onerror="this.style.display='none'"><span class="scanline"></span><span class="pc c1"></span><span class="pc c2"></span><span class="pc c3"></span><span class="pc c4"></span><span class="ptag">IDENTITY VERIFIED</span></div>
     <div>
     <h2 class="about-h"><span>ABOUT</span> ME</h2>
-    <p class="lit-text">A <span class="hl">GRC, Cloud Security &amp; AI Governance auditor</span> with 10 years of hands-on experience turning ISO controls into <span class="hl">evidence that holds up at audit</span>.</p>
-    <p class="lit-text">I lead ISO 27001:2022 integrated internal audits across global operations, drive non-conformities to verified closure, and automate control evidence with <span class="hl">Drata, CrowdStrike, Datadog and Intune</span>.</p>
-    <p class="lit-text">Having worked inside a certification body, I know how auditors read evidence, and I build compliance programmes that are <span class="hl">practical, measurable and ready for certification</span>.</p>
+    <p class="ab-lead">A <span class="hl">GRC, Cloud Security &amp; AI Governance auditor</span> with 10 years of hands-on experience turning ISO controls into evidence that holds up at audit.</p>
+    <div class="ab-line"></div>
+    <p class="ab-p">Across global operations, I lead ISO 27001:2022 integrated internal audits, drive non-conformities to verified closure, and work with control owners, regional risk managers and leadership to keep security programmes <span class="hl">audit-ready, measurable and resilient</span>.</p>
+    <p class="ab-p">From implementing ISMS, PIMS, QMS and ITSM systems to rolling out Drata for continuous control monitoring, I design compliance that is practical for the teams who run it, with evidence automated from <span class="hl">CrowdStrike, Datadog, Intune and the AWS and Azure consoles</span>.</p>
+    <p class="ab-p">What sets me apart is a blend of <span class="hl">certification-body insight, hands-on tooling and clear reporting to management</span>. Having worked inside TÜV SÜD, I know how auditors read evidence, and I build programmes that are ready for certification.</p>
+    <p class="ab-note">My journey from building management systems engineering to information security has shaped a mindset grounded in uptime, discipline and risk awareness, qualities I bring into every audit.</p>
     </div>
   </div>
 </section>
