@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vijayakumar B</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Vijayakumar B — Senior Compliance Auditor specialising in GRC, Cloud Security and AI Governance. ISO 27001, 27701, 42001 and 9001 Lead Auditor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an audit-record portfolio — hero as the auditor's "certificate", standards as a scope matrix, career as a dated audit log */
+:root{
+  --paper:#F2F4F8; --surface:#FFFFFF; --ink:#0F1B2E; --muted:#56627A; --line:#D8DEE8;
+  --accent:#2457D6; --accent-soft:#E3EAFB; --pass:#1E8A5A; --pass-soft:#DDF2E7; --band:#0F1B2E; --band-fg:#E9EEF7;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0B1220; --surface:#121B2C; --ink:#E6ECF5; --muted:#98A4B9; --line:#24304A;
+  --accent:#7FA2FF; --accent-soft:#1B2A4C; --pass:#5ACB93; --pass-soft:#123326; --band:#060B15; --band-fg:#E6ECF5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1220; --surface:#121B2C; --ink:#E6ECF5; --muted:#98A4B9; --line:#24304A;
+  --accent:#7FA2FF; --accent-soft:#1B2A4C; --pass:#5ACB93; --pass-soft:#123326; --band:#060B15; --band-fg:#E6ECF5; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}img{max-width:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--paper)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.mark{font-family:var(--display);font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.mark span{color:var(--accent)}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.9rem}
+nav.top ul a{color:var(--muted);text-decoration:none}
+nav.top ul a:hover{color:var(--ink)}
+@media (max-width:720px){nav.top ul{display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;padding-block:72px 56px;align-items:start}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.03em;margin-top:14px}
+.hero .role{font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,2.2vw,1.4rem);color:var(--muted);margin-top:14px}
+.hero .role b{color:var(--ink);font-weight:700}
+.hero .lede{max-width:60ch;margin-top:22px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:12px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-1px)}
+.loc{margin-top:18px;font-size:.9rem;color:var(--muted)}
+
+/* certificate card */
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.cert::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:18px solid var(--accent-soft)}
+.cert h3{font-size:.8rem;font-family:var(--mono);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cert ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+.cert li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.cert li:first-child{border-top:0}
+.std{font-family:var(--mono);font-size:.82rem;font-weight:500;background:var(--accent-soft);color:var(--accent);padding:3px 8px;border-radius:5px;white-space:nowrap}
+.cert .nm{font-size:.92rem;line-height:1.3;min-width:0}
+.cert .nm small{display:block;color:var(--muted);font-size:.78rem}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap;background:var(--pass-soft);color:var(--pass)}
+.chip.prog{background:var(--accent-soft);color:var(--accent)}
+
+/* stats band */
+.band{background:var(--band);color:var(--band-fg)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-block:36px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.9rem;opacity:.75}
+
+section.sec{padding-block:80px 0}
+.sec-head{display:grid;gap:10px;margin-bottom:36px;max-width:68ch}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.sec-head p{color:var(--muted)}
+
+/* scope matrix */
+.matrix{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.matrix table{border-collapse:collapse;width:100%;min-width:680px;font-size:.92rem}
+.matrix th,.matrix td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.matrix tr:last-child td{border-bottom:0}
+.matrix th{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.matrix td:first-child{white-space:nowrap}
+.matrix td.role{color:var(--muted)}
+
+/* expertise */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cap{background:var(--surface);padding:24px;display:grid;gap:10px;align-content:start}
+.cap .ref{font-family:var(--mono);font-size:.74rem;color:var(--accent)}
+.cap h3{font-size:1.12rem;font-weight:700}
+.cap p{color:var(--muted);font-size:.93rem}
+
+/* experience log */
+.log{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.entry{position:relative;padding:0 0 36px 28px}
+.entry::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.entry.now::before{background:var(--accent)}
+.entry .when{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.entry h3{font-size:1.25rem;font-weight:700;margin-top:4px}
+.entry .org{color:var(--accent);font-weight:600;font-size:.95rem}
+.entry ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;max-width:80ch}
+.entry li{color:var(--ink);font-size:.95rem}
+.entry li::marker{color:var(--accent)}
+details summary{cursor:pointer;font-size:.88rem;color:var(--accent);margin-top:10px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:var(--mono)}
+details[open] summary::before{content:"− "}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tool{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.tool h3{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tool p{margin-top:8px;font-weight:600}
+.tool small{display:block;color:var(--muted);font-weight:400;font-size:.86rem;margin-top:2px}
+
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.hl div{border-top:2px solid var(--ink);padding-top:16px}
+.hl h3{font-size:1.05rem}
+.hl p{color:var(--muted);font-size:.93rem;margin-top:6px}
+
+/* contact */
+.contact{margin-top:96px;background:var(--band);color:var(--band-fg)}
+.contact .wrap{padding-block:72px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.contact h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+.contact p.sub{opacity:.75;margin-top:14px;max-width:52ch}
+.lines{display:grid;gap:14px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--band-fg) 20%,transparent);padding-bottom:12px;flex-wrap:wrap}
+.line .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.line .v{font-weight:600;user-select:all;word-break:break-all}
+.copy{font:600 .78rem var(--mono);background:transparent;color:var(--band-fg);border:1px solid color-mix(in srgb,var(--band-fg) 35%,transparent);border-radius:6px;padding:5px 10px;cursor:pointer}
+footer{background:var(--band);color:var(--band-fg);opacity:.95}
+footer .wrap{padding-block:20px;font-size:.8rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--band-fg) 15%,transparent)}
+footer span{opacity:.6}
+
+@media (max-width:880px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-block:48px 40px}
+  .band .wrap{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .contact .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .role,.hero .lede,.cert{animation:rise .7s ease both}
+  .hero .role{animation-delay:.08s}.hero .lede{animation-delay:.16s}.cert{animation-delay:.24s}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+  .btn{transition:transform .15s}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Vijayakumar<span>.</span>B</a>
+    <ul>
+      <li><a href="#scope">Standards</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Senior Compliance Auditor · OEC India</div>
+      <h1>Vijayakumar B</h1>
+      <p class="role"><b>GRC, Cloud Security &amp; AI Governance.</b> I turn ISO controls into evidence that holds up at audit.</p>
+      <p class="lede">I have 10 years in governance, risk, internal audit, security operations and incident handling. I lead ISO 27001:2022 integrated internal audits across global operations, take non-conformities through to verified closure, and use Drata, CrowdStrike, Datadog, Intune and the AWS and Azure consoles to collect control evidence automatically.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="#experience">View experience</a>
+      </div>
+      <p class="loc">Chennai, India · Open to GRC, Cloud Security and Risk Management roles</p>
+    </div>
+
+    <aside class="cert" aria-label="Lead auditor credentials">
+      <h3>Auditor credentials</h3>
+      <ul>
+        <li><span class="std">27001:2022</span><span class="nm">ISMS Lead Auditor<small>TÜV NORD</small></span><span class="chip">Certified</span></li>
+        <li><span class="std">27701:2025</span><span class="nm">PIMS Lead Auditor<small>Mastermind</small></span><span class="chip">Certified</span></li>
+        <li><span class="std">42001:2023</span><span class="nm">AIMS Lead Auditor<small>Mastermind</small></span><span class="chip">Certified</span></li>
+        <li><span class="std">9001:2015</span><span class="nm">QMS Lead Auditor<small>TÜV SÜD</small></span><span class="chip">Certified</span></li>
+        <li><span class="std">CISM</span><span class="nm">Certified Information Security Manager<small>ISACA</small></span><span class="chip prog">Trained</span></li>
+        <li><span class="std">AWS SCS</span><span class="nm">AWS Certified Security – Specialty<small>Amazon Web Services</small></span><span class="chip prog">Pursuing</span></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<div class="band" aria-label="Key figures">
+  <div class="wrap">
+    <div class="stat"><b>10</b><span>years across GRC, audit and security</span></div>
+    <div class="stat"><b>4</b><span>ISO Lead Auditor certifications</span></div>
+    <div class="stat"><b>15</b><span>people led in a single team</span></div>
+    <div class="stat"><b>99.9%</b><span>uptime supported through DR integration</span></div>
+  </div>
+</div>
+
+<main>
+<section class="sec" id="scope">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Audit scope</div>
+      <h2>Standards I audit and implement</h2>
+      <p>Integrated management systems covering security, privacy, AI, quality and IT service management, plus India's data protection law.</p>
+    </div>
+    <div class="matrix">
+      <table>
+        <thead><tr><th>Standard</th><th>Management system</th><th>What I do with it</th></tr></thead>
+        <tbody>
+          <tr><td><span class="std">ISO/IEC 27001:2022</span></td><td>Information security (ISMS)</td><td class="role">Lead integrated internal audits, gap analysis, SoA, Annex A control mapping in Drata</td></tr>
+          <tr><td><span class="std">ISO/IEC 27701</span></td><td>Privacy information (PIMS)</td><td class="role">Privacy control review and PII handling assessment</td></tr>
+          <tr><td><span class="std">ISO/IEC 42001:2023</span></td><td>Artificial intelligence (AIMS)</td><td class="role">AI governance, risk and responsible-use controls</td></tr>
+          <tr><td><span class="std">ISO 9001:2015</span></td><td>Quality (QMS)</td><td class="role">Process audits; former Technical Expert at a certification body</td></tr>
+          <tr><td><span class="std">ISO/IEC 20000-1:2018</span></td><td>IT service management</td><td class="role">ITSM process and SLA control design for data centre operations</td></tr>
+          <tr><td><span class="std">DPDPA 2023</span></td><td>India data protection</td><td class="role">Privacy compliance alignment within the integrated system</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="expertise">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Core competencies</div>
+      <h2>Where I add value</h2>
+    </div>
+    <div class="grid3">
+      <div class="cap"><span class="ref">Clause 9.2 · Internal audit</span><h3>Audit management</h3><p>Risk-based internal audits across global sites, external certification coordination, and NC/CAPA tracking in JIRA through to verified closure.</p></div>
+      <div class="cap"><span class="ref">Clause 6.1 · Risk</span><h3>Risk assessment &amp; treatment</h3><p>Risk registers, treatment plans and follow-up with regional risk managers and action owners until mitigations land.</p></div>
+      <div class="cap"><span class="ref">A.5.23 · Cloud services</span><h3>Cloud security &amp; compliance</h3><p>IAM, access, logging and configuration review in AWS and Azure, with cloud risks and control gaps tracked to remediation.</p></div>
+      <div class="cap"><span class="ref">Continuous monitoring</span><h3>GRC automation</h3><p>Drata implementation replacing manual questionnaires with automated evidence from CrowdStrike, Datadog, Intune and access tools.</p></div>
+      <div class="cap"><span class="ref">A.5.19 · Supplier relationships</span><h3>Third-party risk</h3><p>Vendor and supplier risk evaluation as part of the integrated management system.</p></div>
+      <div class="cap"><span class="ref">A.6.3 · Awareness</span><h3>Policies &amp; awareness</h3><p>Policies, standards and SOPs, plus organisation-wide training and phishing awareness on KnowBe4 and Absorb LMS.</p></div>
+      <div class="cap"><span class="ref">A.5.30 · ICT continuity</span><h3>BC / DR</h3><p>Disaster recovery integration with IT that supported 99.9% system uptime across the network.</p></div>
+      <div class="cap"><span class="ref">A.5.24 · Incidents</span><h3>Incident management</h3><p>Incident reporting, root-cause analysis and corrective action through to verified closure.</p></div>
+      <div class="cap"><span class="ref">AI-assisted GRC</span><h3>Claude for compliance</h3><p>Mapping audit findings to ISO 27001 controls, writing scripts and queries, and building a phishing-response automation and an ISMS compliance tracker.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Career log</div>
+      <h2>Experience</h2>
+      <p>From building management systems to running enterprise GRC programmes.</p>
+    </div>
+    <div class="log">
+      <article class="entry now">
+        <div class="when">Oct 2023 – Present</div>
+        <h3>Senior Compliance Auditor</h3>
+        <div class="org">OEC India Pvt. Ltd., Chennai</div>
+        <ul>
+          <li>Run the enterprise GRC programme, covering the design, implementation and ongoing improvement of security controls.</li>
+          <li>Lead the Drata rollout, moving from manual audit questionnaires to continuous control monitoring with ISO 27001 evidence from CrowdStrike, Datadog and Intune.</li>
+          <li>Lead ISO 27001:2022 integrated internal audits across global operations and track NCs and corrective actions in JIRA through to closure.</li>
+        </ul>
+        <details><summary>More responsibilities</summary>
+          <ul>
+            <li>Review AWS and Azure cloud controls (IAM, logging, configuration) during audits and track remediation with control owners.</li>
+            <li>Verify endpoint controls such as unapproved software and password manager compliance using CrowdStrike and Intune data.</li>
+            <li>Maintain policies, standards and baseline documentation.</li>
+            <li>Coordinate risk data submissions with regional risk managers and push owners to deliver mitigation plans.</li>
+            <li>Integrated disaster recovery initiatives with IT, supporting 99.9% system uptime.</li>
+            <li>Create and deliver security awareness training on KnowBe4 and Absorb LMS.</li>
+          </ul>
+        </details>
+      </article>
+      <article class="entry">
+        <div class="when">Jun 2022 – Oct 2023</div>
+        <h3>Senior Executive · Management Representative</h3>
+        <div class="org">Changepond Technology Pvt. Ltd., Chennai</div>
+        <ul>
+          <li>Owned the Integrated Management System (ISO 27001:2013 / SQAG) and audit readiness as Management Representative.</li>
+          <li>Led risk-based internal audits across India and presented findings and trends at Management Review Meetings.</li>
+          <li>Ran external certification audits from readiness through to successful certification.</li>
+        </ul>
+        <details><summary>More responsibilities</summary>
+          <ul>
+            <li>Owned incident reporting and corrective action tracking, including root-cause analysis.</li>
+            <li>Designed the annual ISMS awareness programme: induction, role-based training, phishing awareness, policy acknowledgements and assessments.</li>
+            <li>Embedded compliance controls into departmental processes.</li>
+          </ul>
+        </details>
+      </article>
+      <article class="entry">
+        <div class="when">Oct 2021 – Jun 2022</div>
+        <h3>Information Security Operational Specialist</h3>
+        <div class="org">L&amp;T, Chennai</div>
+        <ul>
+          <li>Defined ISMS and ITSM processes and controls to ISO 27001:2013 and ISO 20000-1:2018.</li>
+          <li>Created the Statement of Applicability and ran risk assessments and treatment.</li>
+          <li>Reviewed logs, audit, VAPT results and reported InfoSec metrics and incidents to leadership.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="when">Feb 2020 – Sep 2021</div>
+        <h3>System Administrator</h3>
+        <div class="org">IG3 Infra Pvt. Ltd., Chennai</div>
+        <ul>
+          <li>Implemented QMS and ISMS to ISO 9001:2015 and ISO 27001:2013.</li>
+          <li>Audited Admin, Finance, Storage/Backup, DBA and BMS operations, and closed certification NCs.</li>
+          <li>Managed a team of 15, meeting client SLA targets.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="when">Feb 2019 – Jul 2019</div>
+        <h3>Senior Administrator</h3>
+        <div class="org">TÜV SÜD South Asia Pvt. Ltd., Chennai</div>
+        <ul>
+          <li>Technical Expert for ISO 9001; coordinated administration, service delivery and certification teams.</li>
+          <li>Allocated accreditation scope codes (ANAB, NABCB, JAS-ANZ, DAkkS) and scheduled audits in I-cert.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="when">Aug 2011 – Jan 2015</div>
+        <h3>BMS Server Engineer</h3>
+        <div class="org">Honeywell Automation India Pvt. Ltd., Chennai</div>
+        <ul>
+          <li>Supported Building Management System servers for client TCS within SLAs.</li>
+          <li>Handled backups, patching, change management and access controls on EBI/WEBs platforms.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Toolkit</div>
+      <h2>Tools I work with</h2>
+    </div>
+    <div class="tools">
+      <div class="tool"><h3>GRC &amp; compliance</h3><p>Drata<small>Control mapping, automated evidence</small></p></div>
+      <div class="tool"><h3>Endpoint &amp; EDR</h3><p>CrowdStrike Falcon, Microsoft Intune<small>Endpoint control verification</small></p></div>
+      <div class="tool"><h3>Monitoring &amp; logs</h3><p>Datadog<small>Logging and monitoring evidence</small></p></div>
+      <div class="tool"><h3>Cloud platforms</h3><p>AWS Console, Azure Portal<small>IAM, logging, configuration review</small></p></div>
+      <div class="tool"><h3>ITSM &amp; tracking</h3><p>JIRA<small>Service requests, NC/CAPA tracking</small></p></div>
+      <div class="tool"><h3>Awareness &amp; LMS</h3><p>KnowBe4, Absorb LMS<small>Training and phishing simulation</small></p></div>
+      <div class="tool"><h3>AI &amp; automation</h3><p>Claude<small>GRC automation, scripts, queries</small></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="highlights">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Highlights &amp; education</div>
+      <h2>Background</h2>
+    </div>
+    <div class="hl">
+      <div><h3>Certification-body experience</h3><p>Worked inside TÜV SÜD, handling ANAB, NABCB, JAS-ANZ and DAkkS accreditation scopes. I know how auditors read evidence.</p></div>
+      <div><h3>Management Representative</h3><p>Owned the integrated management system and certification outcomes at Changepond Technology.</p></div>
+      <div><h3>B.E. Electronics &amp; Instrumentation</h3><p>Jayaram Engineering College, Anna University, 2011.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:inherit;opacity:.7">Contact</div>
+      <h2>Let's talk about your compliance programme.</h2>
+      <p class="sub">Available for roles and conversations in GRC, cloud security, ISO audit and AI governance.</p>
+    </div>
+    <div class="lines">
+      <div class="line"><div><div class="k">Email</div><div class="v" id="em">bk.vijay13@gmail.com</div></div><button class="copy" id="copy-em" data-t="bk.vijay13@gmail.com">Copy</button></div>
+      <div class="line"><div><div class="k">Phone</div><div class="v">+91-9994464391</div></div><button class="copy" id="copy-ph" data-t="+91-9994464391">Copy</button></div>
+      <div class="line"><div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener" style="color:inherit">linkedin.com/in/vijayakumarinfosec</a></div></div><a class="copy" href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener" style="text-decoration:none">Open</a></div>
+      <div class="line"><div><div class="k">Location</div><div class="v">Chennai, India</div></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Vijayakumar B</span><span>ISO 27001 · 27701 · 42001 · 9001 Lead Auditor</span></div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const t=b.dataset.t, done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)};
+    try{navigator.clipboard.writeText(t).then(done,()=>sel(b))}catch(e){sel(b)}
+  });
+});
+function sel(b){const v=b.parentElement.querySelector('.v');const r=document.createRange();r.selectNodeContents(v);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'}
+</script>
+</body>
+</html>
