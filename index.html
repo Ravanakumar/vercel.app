@@ -692,7 +692,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     const h=document.documentElement.scrollHeight-innerHeight;prog.style.height=(h>0?scrollY/h*100:0)+'%';
     let cur='';for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a.getAttribute('href')}
     links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur));
-    const hm=document.querySelector('.h-mid');if(hm&&!reduce){const p=Math.min(1,scrollY/(innerHeight*.9));const q=Math.max(0,scrollY-innerHeight*.9);hm.style.transform='translate('+(-p*22)+'%,'+(Math.min(scrollY,innerHeight*1.6)*.88)+'px) scale('+(1-.2*p)+')';hm.style.opacity=String(Math.max(0,(1-.82*p)-q/2500))}
+    const hm=document.querySelector('.h-mid');if(hm&&!reduce){const p=Math.min(1,scrollY/(innerHeight*.9));const q=Math.max(0,scrollY-innerHeight*.9);hm.style.transform='translate('+(-p*22)+'%,'+(Math.min(scrollY,innerHeight*1.6)*.88)+'px) scale('+(1-.2*p)+')';hm.style.opacity=String(Math.max(0,(1-.72*p)-q/4500))}
     const pf=document.getElementById('pframe');if(pf&&pf.getBoundingClientRect().top<innerHeight*.85)pf.classList.remove('pre');
     litText();
   }
