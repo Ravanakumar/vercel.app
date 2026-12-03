@@ -742,7 +742,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     const endDrag=()=>{drag=null;cc.style.cursor='grab'};cc.addEventListener('pointerup',endDrag);cc.addEventListener('pointercancel',endDrag);
     (function spin(){
       ry+=vy;if(!drag)vy+=(.004-vy)*.02;
-      const W=cc.clientWidth,H=cc.clientHeight,m=Math.min(W,H),R=m*.36,base=m*.25,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+      const W=cc.clientWidth,H=cc.clientHeight,m=Math.min(W,H),R=m*.34,base=m*.38,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
       for(const b of B){let X=b.x*cy-b.z*sy,Z=b.x*sy+b.z*cy;const Y=b.y*cx-Z*sx;Z=b.y*sx+Z*cx;const p=1/(1.9-Z*.6),size=base*b.s*p;
         b.el.style.width=b.el.style.height=size+'px';b.el.style.fontSize=(size*.14)+'px';
         b.el.style.transform='translate('+(X*R*p*1.3-size/2)+'px,'+(Y*R*p-size/2)+'px)';
