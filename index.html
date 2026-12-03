@@ -87,7 +87,8 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 .hero{min-height:min(100svh,980px);display:grid;align-items:center;padding-block:110px 60px;overflow:visible}
 .hero-grid{display:grid;grid-template-columns:1fr minmax(340px,1.35fr) 1fr;gap:24px;align-items:center;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));position:relative;z-index:2}
 .h-left{padding-left:clamp(0px,4vw,70px)}
-.h-right{text-align:left}
+.h-right{text-align:left;min-width:0}
+.h-left{min-width:0}
 .hello{font-family:var(--hud);font-size:clamp(1.4rem,2.4vw,2.2rem);color:var(--cyan);font-weight:500;animation:fadeL 1s .2s both}
 .hero h1{font-family:var(--hud);font-weight:700;font-size:clamp(2.2rem,4.2vw,4.4rem);line-height:1;letter-spacing:.04em;margin-top:6px;text-shadow:0 0 30px rgba(22,200,245,.15);animation:fadeL 1s .35s both}
 .sub-role{font-family:var(--hud);font-size:clamp(1.2rem,2.2vw,2.1rem);color:#E6EEF8;animation:fadeR 1s .3s both}
@@ -393,14 +394,6 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
 
 
 
-<div class="stats" aria-label="Key figures" style="margin-top:60px">
-  <div class="wrap">
-    <div class="stat rv"><b data-count="10">10</b><span>years across GRC, audit and security</span></div>
-    <div class="stat rv"><b data-count="4">4</b><span>ISO Lead Auditor certifications</span></div>
-    <div class="stat rv"><b data-count="15">15</b><span>people led in a single team</span></div>
-    <div class="stat rv"><b data-count="99.9" data-suffix="%">99.9%</b><span>uptime supported through DR integration</span></div>
-  </div>
-</div>
 
 <main>
 <section class="sec about" id="about">
@@ -655,6 +648,8 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   const wEl=document.getElementById('word'),wordsBig=['AUDITOR','ASSESSOR','STRATEGIST','IMPLEMENTER'],glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
   let wi=0;
   function scramble(to){let f=0;const n=18;(function s(){f++;wEl.textContent=to.split('').map((ch,k)=>k<to.length*f/n?ch:glyph[Math.floor(Math.random()*glyph.length)]).join('');if(f<n)requestAnimationFrame(()=>setTimeout(s,30))})()}
+  function fitWord(){wEl.style.fontSize='';const cs=getComputedStyle(wEl),m=document.createElement('span');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:'+cs.font+';letter-spacing:'+cs.letterSpacing;document.body.appendChild(m);let w=0;for(const t of wordsBig){m.textContent=t;w=Math.max(w,m.getBoundingClientRect().width)}m.remove();const avail=Math.min(wEl.parentElement.clientWidth,innerWidth-wEl.parentElement.getBoundingClientRect().left-24)-4;if(w>avail)wEl.style.fontSize=(parseFloat(cs.fontSize)*avail/w)+'px'}
+  fitWord();addEventListener('resize',fitWord);if(document.fonts)document.fonts.ready.then(fitWord);
   if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi]);if(ava){const m=wi%3;if(m===0){ava.classList.add('raise');setTimeout(()=>ava.classList.remove('raise'),900)}else if(m===1){nod=1;ava.classList.add('shut');setTimeout(()=>{nod=0;ava.classList.remove('shut')},1500)}else{ava.classList.add('smirk','raise');setTimeout(()=>ava.classList.remove('smirk','raise'),1600)}}},3200);
 
   /* centre orb: rotating 3D node sphere with orbit rings, follows the mouse */
