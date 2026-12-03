@@ -106,9 +106,16 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 .tilt .b3{left:-12px;bottom:-12px;border-width:0 0 2px 2px}.tilt .b4{right:-12px;bottom:-12px;border-width:0 2px 2px 0}
 .tilt .tag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--ok);white-space:nowrap;z-index:3}
 .tilt .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 8px var(--ok);animation:blink 1.4s steps(1) infinite}
-.core.nophoto .tilt{display:none}
-.core:not(.nophoto) > svg{display:none}
-.badge b{background:var(--cyan) url(photo.jpg) 50% 15%/cover no-repeat;color:transparent;border:2px solid var(--cyan)}
+.core > svg:not(#ava){display:none}
+#ava{width:86%!important;height:auto;overflow:visible;filter:drop-shadow(0 0 34px rgba(22,200,245,.22))!important;animation:float 6s ease-in-out infinite!important}
+#ava .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink2 4.6s infinite}
+#ava .lid+.lid{animation-delay:.02s}
+@keyframes blink2{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+#ava #brows{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#ava.raise #brows{transform:translateY(-8px)}
+#ava #body{transform-box:view-box;transform-origin:200px 460px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.018)}}
+.badge b{border:2px solid var(--cyan)}
 .core .halo{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(22,200,245,.28),transparent 70%);animation:pulse 3.2s ease-in-out infinite}
 .hero-floor{position:absolute;left:0;right:0;bottom:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(22,200,245,.35),transparent);z-index:1}
 .side-glow{position:absolute;right:-180px;top:20%;width:420px;height:520px;border-radius:50%;background:radial-gradient(rgba(22,200,245,.22),transparent 65%);z-index:0;pointer-events:none}
@@ -320,11 +327,43 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     <div class="h-mid" aria-hidden="true">
       <canvas id="orb"></canvas>
       <div class="core" id="core"><span class="halo"></span>
-        <div class="tilt" id="tilt">
-          <div class="photo"><img src="photo.jpg" alt="Vijayakumar B" onerror="document.getElementById('core').classList.add('nophoto')"><span class="scanline"></span></div>
-          <span class="br b1"></span><span class="br b2"></span><span class="br b3"></span><span class="br b4"></span>
-          <span class="tag">IDENTITY VERIFIED</span>
-        </div>
+        <svg id="ava" viewBox="0 0 400 460" aria-hidden="true">
+          <defs>
+            <radialGradient id="skin" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#D9A27A"/><stop offset=".6" stop-color="#B97A52"/><stop offset="1" stop-color="#8A5434"/></radialGradient>
+            <radialGradient id="skin2" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#C48860"/><stop offset="1" stop-color="#7E4A2D"/></radialGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2420"/><stop offset="1" stop-color="#0E0B0A"/></linearGradient>
+            <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B221D"/><stop offset="1" stop-color="#120D0B"/></linearGradient>
+            <linearGradient id="blazer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2CFAE"/><stop offset="1" stop-color="#A88E68"/></linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16C8F5" stop-opacity=".9"/><stop offset=".35" stop-color="#16C8F5" stop-opacity="0"/><stop offset=".7" stop-color="#E05AD0" stop-opacity="0"/><stop offset="1" stop-color="#E05AD0" stop-opacity=".7"/></linearGradient>
+          </defs>
+          <g id="body">
+            <path d="M30 460 C40 385 105 342 172 332 L200 372 L228 332 C295 342 360 385 370 460 Z" fill="url(#blazer)"/>
+            <path d="M172 332 L200 400 L228 332 L214 328 L200 350 L186 328 Z" fill="#BFD9F2"/>
+            <path d="M172 332 L150 348 L192 430 L200 398 Z" fill="#B79C74"/>
+            <path d="M228 332 L250 348 L208 430 L200 398 Z" fill="#9C8260"/>
+            <path d="M30 460 C40 385 105 342 172 332 L200 372 L228 332 C295 342 360 385 370 460 Z" fill="url(#rim)" opacity=".35"/>
+          </g>
+          <path d="M176 268 L224 268 L226 336 Q200 350 174 336 Z" fill="url(#skin2)"/>
+          <g id="head">
+            <ellipse cx="108" cy="192" rx="18" ry="27" fill="url(#skin2)"/>
+            <ellipse cx="292" cy="192" rx="18" ry="27" fill="url(#skin2)"/>
+            <ellipse cx="200" cy="180" rx="92" ry="110" fill="url(#skin)"/>
+            <path d="M112 200 C114 276 152 306 200 308 C248 306 286 276 288 200 C282 236 264 258 240 262 C224 250 176 250 160 262 C136 258 118 236 112 200 Z" fill="url(#beard)"/>
+            <path d="M110 172 C100 92 148 56 204 58 C262 60 302 98 290 174 C286 142 272 120 248 112 C214 102 176 120 146 110 C128 124 114 146 110 172 Z" fill="url(#hair)"/>
+            <path d="M146 110 C176 120 214 102 248 112" stroke="#3A322C" stroke-width="3" fill="none" opacity=".6"/>
+            <g id="feat">
+              <g id="brows"><path d="M144 160 Q164 148 186 156" stroke="#16100C" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M214 156 Q236 148 256 160" stroke="#16100C" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+              <ellipse cx="165" cy="186" rx="17" ry="18" fill="#F4F1EC"/><ellipse cx="235" cy="186" rx="17" ry="18" fill="#F4F1EC"/>
+              <g class="iris"><circle cx="165" cy="188" r="9.5" fill="#3B2416"/><circle cx="165" cy="188" r="5" fill="#0B0705"/><circle cx="168" cy="184" r="2.6" fill="#fff"/></g>
+              <g class="iris"><circle cx="235" cy="188" r="9.5" fill="#3B2416"/><circle cx="235" cy="188" r="5" fill="#0B0705"/><circle cx="238" cy="184" r="2.6" fill="#fff"/></g>
+              <ellipse class="lid" cx="165" cy="186" rx="18" ry="19" fill="#C98E64"/><ellipse class="lid" cx="235" cy="186" rx="18" ry="19" fill="#C98E64"/>
+              <ellipse cx="200" cy="222" rx="14" ry="11" fill="#A86A44"/><ellipse cx="196" cy="218" rx="5" ry="3.5" fill="#E0AE88" opacity=".7"/>
+              <path d="M164 242 C180 232 220 232 236 242 C222 248 178 248 164 242 Z" fill="#1A120E"/>
+              <path d="M178 252 Q200 270 222 252 Q200 260 178 252 Z" fill="#F6F2EE" stroke="#5A2E1E" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <ellipse cx="200" cy="180" rx="92" ry="110" fill="none" stroke="url(#rim)" stroke-width="4" opacity=".8"/>
+          </g>
+        </svg>
         <svg viewBox="0 0 64 74"><defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE0FF"/><stop offset="1" stop-color="#0A3D6B"/></linearGradient></defs><path d="M32 2 60 12v22c0 19-12 31-28 38C16 65 4 53 4 34V12Z" fill="url(#sg2)" opacity=".92"/><path d="M32 2 60 12v22c0 19-12 31-28 38Z" fill="#fff" opacity=".08"/><path d="m20 37 8 8 16-17" fill="none" stroke="#0A0E16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </div>
@@ -588,10 +627,10 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   const wEl=document.getElementById('word'),wordsBig=['AUDITOR','ASSESSOR','STRATEGIST','IMPLEMENTER'],glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
   let wi=0;
   function scramble(to){let f=0;const n=18;(function s(){f++;wEl.textContent=to.split('').map((ch,k)=>k<to.length*f/n?ch:glyph[Math.floor(Math.random()*glyph.length)]).join('');if(f<n)requestAnimationFrame(()=>setTimeout(s,30))})()}
-  if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi])},3200);
+  if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi]);if(ava){ava.classList.add('raise');setTimeout(()=>ava.classList.remove('raise'),900)}},3200);
 
   /* centre orb: rotating 3D node sphere with orbit rings, follows the mouse */
-  const tiltEl=document.getElementById('tilt');
+  const ava=document.getElementById('ava'),avHead=document.getElementById('head'),avFeat=document.getElementById('feat'),avIris=[...document.querySelectorAll('#ava .iris')];
   const oc=document.getElementById('orb'),ox=oc.getContext('2d');let OW,OH,mx=0,my=0,tx=0,ty=0,rot=0;
   const N=320,sph=[];for(let k=0;k<N;k++){const y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),a=k*2.39996;sph.push([Math.cos(a)*r,y,Math.sin(a)*r])}
   function osize(){const d=Math.min(devicePixelRatio||1,2),b=oc.getBoundingClientRect();OW=b.width;OH=b.height;oc.width=OW*d;oc.height=OH*d;ox.setTransform(d,0,0,d,0,0)}
@@ -599,7 +638,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   function ring(R,tilt,spin,dash,alpha){ox.save();ox.translate(OW/2,OH/2);ox.rotate(spin);ox.scale(1,tilt);ox.beginPath();ox.arc(0,0,R,0,Math.PI*2);ox.setLineDash(dash);ox.strokeStyle='rgba(22,200,245,'+alpha+')';ox.lineWidth=1.4;ox.stroke();ox.restore()}
   function odraw(){
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;rot+=.004;
-    if(tiltEl)tiltEl.style.transform='perspective(900px) rotateY('+(mx*22)+'deg) rotateX('+(-my*18)+'deg)';
+    if(avHead){const ix=mx+Math.sin(rot*2.5)*.12,iy=my;avHead.setAttribute('transform','rotate('+(ix*12)+' 200 300) translate('+(ix*6)+' '+(iy*4)+')');avFeat.setAttribute('transform','translate('+(ix*18)+' '+(iy*12)+')');avIris.forEach(g=>g.setAttribute('transform','translate('+(ix*8)+' '+(iy*6)+')'))}
     ox.clearRect(0,0,OW,OH);
     const R=Math.min(OW,OH)*.42,cx=OW/2,cy=OH/2,ay=rot+mx*1.2,axr=.35+my*.8,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(axr),sb=Math.sin(axr);
     const g=ox.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.5);g.addColorStop(0,'rgba(22,200,245,.10)');g.addColorStop(1,'rgba(22,200,245,0)');ox.fillStyle=g;ox.fillRect(0,0,OW,OH);
