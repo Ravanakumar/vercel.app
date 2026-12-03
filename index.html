@@ -304,6 +304,7 @@ details[open] summary::before{content:"[−] "}
 .git-send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .git-status{min-height:1.2em;font-size:.88rem;margin:0}.git-status.ok{color:var(--ok)}.git-status.err{color:#FF7A8A}
 @media (max-width:860px){.git-grid{grid-template-columns:1fr;gap:36px}.git-form{padding:24px}}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
 footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
 
 @media (max-width:900px){
@@ -792,6 +793,26 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     if(!n||!/^\S+@\S+\.\S+$/.test(em)||!m){st.textContent='Please add your name, a valid email and a message.';st.className='git-status err';return}
     location.href='mailto:bk.vijay13@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m+'\n\n- '+n+' ('+em+')');
     st.textContent='Opening your email app to send this message...';st.className='git-status ok'});
+
+  /* mouse trail: glowing dot with fading sparks */
+  if(matchMedia('(pointer:fine)').matches&&!reduce){
+    const tc=document.createElement('canvas');tc.id='trail';tc.setAttribute('aria-hidden','true');document.body.appendChild(tc);
+    const tg=tc.getContext('2d');let TW=0,TH=0;
+    const tsz=()=>{const d=Math.min(devicePixelRatio||1,2);TW=innerWidth;TH=innerHeight;tc.width=TW*d;tc.height=TH*d;tg.setTransform(d,0,0,d,0,0)};tsz();addEventListener('resize',tsz);
+    let px=-100,py=-100,cxp=-100,cyp=-100,vis=false;const parts=[];
+    addEventListener('mousemove',e=>{const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;if(!vis){cxp=px;cyp=py}vis=true;
+      const sp=Math.min(4,Math.hypot(dx,dy)/8);for(let i=0;i<1+sp;i++)parts.push({x:px+(Math.random()-.5)*6,y:py+(Math.random()-.5)*6,vx:(Math.random()-.5)*.6-dx*.02,vy:(Math.random()-.5)*.6-dy*.02,r:Math.random()*2.2+1,life:1})});
+    document.addEventListener('mouseleave',()=>{vis=false});
+    (function td(){
+      tg.clearRect(0,0,TW,TH);cxp+=(px-cxp)*.35;cyp+=(py-cyp)*.35;
+      if(parts.length>160)parts.splice(0,parts.length-160);
+      for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.life-=.022;if(p.life<=0){parts.splice(i,1);continue}
+        tg.globalAlpha=p.life*.8;tg.fillStyle='#16C8F5';tg.beginPath();tg.arc(p.x,p.y,p.r*p.life+.4,0,7);tg.fill()}
+      if(vis){tg.globalAlpha=1;const g=tg.createRadialGradient(cxp,cyp,0,cxp,cyp,22);g.addColorStop(0,'rgba(22,200,245,.55)');g.addColorStop(1,'rgba(22,200,245,0)');tg.fillStyle=g;tg.beginPath();tg.arc(cxp,cyp,22,0,7);tg.fill();
+        tg.fillStyle='#E9FBFF';tg.shadowColor='#16C8F5';tg.shadowBlur=14;tg.beginPath();tg.arc(cxp,cyp,4.5,0,7);tg.fill();tg.shadowBlur=0}
+      tg.globalAlpha=1;requestAnimationFrame(td);
+    })();
+  }
 
   /* copy buttons */
   document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{
