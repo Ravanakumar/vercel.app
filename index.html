@@ -96,6 +96,19 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 #orb{position:absolute;inset:0;width:100%;height:100%}
 .core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .core svg{width:24%;filter:drop-shadow(0 0 28px var(--glow));animation:float 5s ease-in-out infinite}
+.tilt{width:50%;aspect-ratio:1;position:relative;transition:transform .2s ease-out;transform-style:preserve-3d}
+.photo{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:1.5px solid var(--cyan);box-shadow:0 0 40px rgba(22,200,245,.35),0 0 90px rgba(22,200,245,.15);animation:float 5s ease-in-out infinite;background:#0E1522}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(1.05)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,14,22,.55)),repeating-linear-gradient(0deg,rgba(22,200,245,.05) 0 2px,transparent 2px 4px);pointer-events:none}
+.photo .scanline{z-index:2}
+.tilt .br{position:absolute;width:26px;height:26px;border-color:var(--cyan);border-style:solid;z-index:3;animation:float 5s ease-in-out infinite}
+.tilt .b1{left:-12px;top:-12px;border-width:2px 0 0 2px}.tilt .b2{right:-12px;top:-12px;border-width:2px 2px 0 0}
+.tilt .b3{left:-12px;bottom:-12px;border-width:0 0 2px 2px}.tilt .b4{right:-12px;bottom:-12px;border-width:0 2px 2px 0}
+.tilt .tag{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--ok);white-space:nowrap;z-index:3}
+.tilt .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 8px var(--ok);animation:blink 1.4s steps(1) infinite}
+.core.nophoto .tilt{display:none}
+.core:not(.nophoto) > svg{display:none}
+.badge b{background:var(--cyan) url(photo.jpg) 50% 30%/250% no-repeat;color:transparent;border:2px solid var(--cyan)}
 .core .halo{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(22,200,245,.28),transparent 70%);animation:pulse 3.2s ease-in-out infinite}
 .hero-floor{position:absolute;left:0;right:0;bottom:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(22,200,245,.35),transparent);z-index:1}
 .side-glow{position:absolute;right:-180px;top:20%;width:420px;height:520px;border-radius:50%;background:radial-gradient(rgba(22,200,245,.22),transparent 65%);z-index:0;pointer-events:none}
@@ -306,7 +319,12 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     </div>
     <div class="h-mid" aria-hidden="true">
       <canvas id="orb"></canvas>
-      <div class="core"><span class="halo"></span>
+      <div class="core" id="core"><span class="halo"></span>
+        <div class="tilt" id="tilt">
+          <div class="photo"><img src="photo.jpg" alt="Vijayakumar B" onerror="document.getElementById('core').classList.add('nophoto')"><span class="scanline"></span></div>
+          <span class="br b1"></span><span class="br b2"></span><span class="br b3"></span><span class="br b4"></span>
+          <span class="tag">IDENTITY VERIFIED</span>
+        </div>
         <svg viewBox="0 0 64 74"><defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE0FF"/><stop offset="1" stop-color="#0A3D6B"/></linearGradient></defs><path d="M32 2 60 12v22c0 19-12 31-28 38C16 65 4 53 4 34V12Z" fill="url(#sg2)" opacity=".92"/><path d="M32 2 60 12v22c0 19-12 31-28 38Z" fill="#fff" opacity=".08"/><path d="m20 37 8 8 16-17" fill="none" stroke="#0A0E16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </div>
@@ -573,6 +591,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi])},3200);
 
   /* centre orb: rotating 3D node sphere with orbit rings, follows the mouse */
+  const tiltEl=document.getElementById('tilt');
   const oc=document.getElementById('orb'),ox=oc.getContext('2d');let OW,OH,mx=0,my=0,tx=0,ty=0,rot=0;
   const N=320,sph=[];for(let k=0;k<N;k++){const y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),a=k*2.39996;sph.push([Math.cos(a)*r,y,Math.sin(a)*r])}
   function osize(){const d=Math.min(devicePixelRatio||1,2),b=oc.getBoundingClientRect();OW=b.width;OH=b.height;oc.width=OW*d;oc.height=OH*d;ox.setTransform(d,0,0,d,0,0)}
@@ -580,6 +599,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   function ring(R,tilt,spin,dash,alpha){ox.save();ox.translate(OW/2,OH/2);ox.rotate(spin);ox.scale(1,tilt);ox.beginPath();ox.arc(0,0,R,0,Math.PI*2);ox.setLineDash(dash);ox.strokeStyle='rgba(22,200,245,'+alpha+')';ox.lineWidth=1.4;ox.stroke();ox.restore()}
   function odraw(){
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;rot+=.004;
+    if(tiltEl)tiltEl.style.transform='perspective(900px) rotateY('+(mx*22)+'deg) rotateX('+(-my*18)+'deg)';
     ox.clearRect(0,0,OW,OH);
     const R=Math.min(OW,OH)*.42,cx=OW/2,cy=OH/2,ay=rot+mx*1.2,axr=.35+my*.8,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(axr),sb=Math.sin(axr);
     const g=ox.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.5);g.addColorStop(0,'rgba(22,200,245,.10)');g.addColorStop(1,'rgba(22,200,245,0)');ox.fillStyle=g;ox.fillRect(0,0,OW,OH);
