@@ -402,7 +402,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   <div class="hero-grid">
     <div class="h-left">
       <div class="hello">Hello! I'm</div>
-      <h1>VIJAYAKUMAR<br>B</h1>
+      <h1>VIJAYAKUMAR<br>BALASUBRAMANIAN</h1>
       <div class="typed" aria-live="polite"><span id="typed">Senior Compliance Auditor</span><span class="cur" aria-hidden="true"></span></div>
     </div>
     <div class="h-mid" aria-hidden="true">
@@ -616,7 +616,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   function scramble(to){let f=0;const n=18;(function s(){f++;wEl.textContent=to.split('').map((ch,k)=>k<to.length*f/n?ch:glyph[Math.floor(Math.random()*glyph.length)]).join('');if(f<n)requestAnimationFrame(()=>setTimeout(s,30))})()}
   function fitWord(){wEl.style.fontSize='';const cs=getComputedStyle(wEl),m=document.createElement('span');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:'+cs.font+';letter-spacing:'+cs.letterSpacing;document.body.appendChild(m);let w=0;for(const t of wordsBig){m.textContent=t;w=Math.max(w,m.getBoundingClientRect().width)}m.remove();const avail=Math.min(wEl.parentElement.clientWidth,innerWidth-wEl.parentElement.getBoundingClientRect().left-24)-4;if(w>avail)wEl.style.fontSize=(parseFloat(cs.fontSize)*avail/w)+'px'}
   fitWord();addEventListener('resize',fitWord);if(document.fonts)document.fonts.ready.then(fitWord);
-  function fitName(){const h=document.querySelector('.hero h1');if(!h)return;h.style.fontSize='';const cs=getComputedStyle(h),m=document.createElement('span');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:'+cs.font+';letter-spacing:'+cs.letterSpacing;m.textContent='VIJAYAKUMAR';document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();const av=h.parentElement.clientWidth-6;if(w>av)h.style.fontSize=(parseFloat(cs.fontSize)*av/w)+'px'}
+  function fitName(){const h=document.querySelector('.hero h1');if(!h)return;h.style.fontSize='';const cs=getComputedStyle(h),m=document.createElement('span');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:'+cs.font+';letter-spacing:'+cs.letterSpacing;m.textContent='BALASUBRAMANIAN';document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();const av=h.parentElement.clientWidth-6;if(w>av)h.style.fontSize=(parseFloat(cs.fontSize)*av/w)+'px'}
   fitName();addEventListener('resize',fitName);if(document.fonts)document.fonts.ready.then(fitName);
   if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi]);if(ava){const m=wi%3;if(m===0){ava.classList.add('raise');setTimeout(()=>ava.classList.remove('raise'),900)}else if(m===1){nod=1;ava.classList.add('shut');setTimeout(()=>{nod=0;ava.classList.remove('shut')},1500)}else{ava.classList.add('smirk','raise');setTimeout(()=>ava.classList.remove('smirk','raise'),1600)}}},3200);
 
