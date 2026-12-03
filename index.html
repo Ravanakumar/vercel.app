@@ -281,6 +281,28 @@ details[open] summary::before{content:"[−] "}
 .line .v a{color:inherit;text-decoration:none}
 .copy{font:500 .76rem var(--mono);background:transparent;color:var(--cyan);border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;text-decoration:none}
 .copy:hover{border-color:var(--cyan)}
+.contact .wrap{display:block!important;padding-block:90px}
+.git{font-family:var(--hud);font-weight:700;font-size:clamp(2.2rem,5vw,3.6rem);text-align:center;letter-spacing:.02em;text-shadow:0 0 24px rgba(22,200,245,.25)}
+.git span{color:var(--cyan);text-shadow:0 0 24px var(--glow)}
+.git-line{width:120px;height:2px;background:var(--cyan-2);margin:16px auto 56px;box-shadow:0 0 10px var(--cyan)}
+.git-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;max-width:1040px;margin:0 auto}
+.git-intro{color:#AFC0D6;font-size:1.1rem;max-width:44ch;margin-bottom:34px}
+.git-list{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.git-list li,.git-list a{display:flex;align-items:center;gap:18px;color:#C9D5E6;text-decoration:none;flex-wrap:wrap}
+.git-list .v{word-break:break-all}
+.gi{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:#0E1522;border:1px solid var(--line);box-shadow:0 0 16px rgba(22,200,245,.12);color:var(--cyan);flex:none;transition:box-shadow .2s,border-color .2s}
+.gi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.git-list li:hover .gi{border-color:var(--cyan);box-shadow:0 0 22px rgba(22,200,245,.35)}
+.git-list .copy{margin-left:auto}
+.git-form{display:grid;gap:22px;padding:40px;border-radius:18px;background:rgba(14,20,32,.7);border:1px solid var(--line);box-shadow:0 0 40px rgba(22,200,245,.08)}
+.git-form input,.git-form textarea{width:100%;font:500 1rem var(--body);color:var(--ink);background:#141A26;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px 20px;outline:none;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.git-form input::placeholder,.git-form textarea::placeholder{color:#6B7891}
+.git-form input:focus,.git-form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(22,200,245,.15)}
+.git-send{display:flex;align-items:center;justify-content:center;gap:10px;font:700 1rem var(--hud);letter-spacing:.06em;color:#06121C;background:var(--cyan);border:0;border-radius:12px;padding:18px;cursor:pointer;box-shadow:0 0 24px var(--glow);transition:transform .15s,box-shadow .2s}
+.git-send:hover{transform:translateY(-2px);box-shadow:0 0 36px var(--glow)}
+.git-send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.git-status{min-height:1.2em;font-size:.88rem;margin:0}.git-status.ok{color:var(--ok)}.git-status.err{color:#FF7A8A}
+@media (max-width:860px){.git-grid{grid-template-columns:1fr;gap:36px}.git-form{padding:24px}}
 footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
 
 @media (max-width:900px){
@@ -602,16 +624,25 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow">Contact</div>
-      <h2 style="margin-top:12px">Let's secure your <em>compliance</em> programme.</h2>
-      <p class="sub">Available for roles and conversations in GRC, cloud security, ISO audit and AI governance.</p>
-    </div>
-    <div class="lines rv">
-      <div class="line"><div><div class="k">Email</div><div class="v">bk.vijay13@gmail.com</div></div><button class="copy" id="copy-em" data-t="bk.vijay13@gmail.com">Copy</button></div>
-      <div class="line"><div><div class="k">Phone</div><div class="v">+91-9994464391</div></div><button class="copy" id="copy-ph" data-t="+91-9994464391">Copy</button></div>
-      <div class="line"><div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener">linkedin.com/in/vijayakumarinfosec</a></div></div><a class="copy" href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener">Open</a></div>
-      <div class="line"><div><div class="k">Location</div><div class="v">Chennai, India</div></div></div>
+    <h2 class="git rv">Get In <span>Touch</span></h2>
+    <div class="git-line"></div>
+    <div class="git-grid">
+      <div class="git-left rv">
+        <p class="git-intro">Interested in discussing GRC, ISO audits, cloud security or AI governance? Let's connect.</p>
+        <ul class="git-list">
+          <li><span class="gi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="v">bk.vijay13@gmail.com</span><button class="copy" id="copy-em" data-t="bk.vijay13@gmail.com">Copy</button></li>
+          <li><span class="gi"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="v">+91-9994464391</span><button class="copy" id="copy-ph" data-t="+91-9994464391">Copy</button></li>
+          <li><a href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener"><span class="gi"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span><span>LinkedIn Profile</span></a></li>
+          <li><span class="gi"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Chennai, India</span></li>
+        </ul>
+      </div>
+      <form class="git-form rv" id="cform" novalidate>
+        <input id="cf-name" name="name" placeholder="Your Name" autocomplete="name" required>
+        <input id="cf-email" name="email" type="email" placeholder="Your Email" autocomplete="email" required>
+        <textarea id="cf-msg" name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="git-send"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send Message</button>
+        <p class="git-status" id="cf-status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -752,6 +783,14 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
       if(!reduce)requestAnimationFrame(spin);
     })();
   }
+
+  /* contact form: opens the visitor's email app */
+  const cf=document.getElementById('cform');
+  if(cf)cf.addEventListener('submit',e=>{e.preventDefault();
+    const n=cf.querySelector('#cf-name').value.trim(),em=cf.querySelector('#cf-email').value.trim(),m=cf.querySelector('#cf-msg').value.trim(),st=document.getElementById('cf-status');
+    if(!n||!/^\S+@\S+\.\S+$/.test(em)||!m){st.textContent='Please add your name, a valid email and a message.';st.className='git-status err';return}
+    location.href='mailto:bk.vijay13@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(m+'\n\n- '+n+' ('+em+')');
+    st.textContent='Opening your email app to send this message...';st.className='git-status ok'});
 
   /* copy buttons */
   document.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',()=>{
