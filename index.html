@@ -85,8 +85,8 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 
 /* hero: name left · animated orb centre · cycling role right */
 .hero{min-height:min(100svh,980px);display:grid;align-items:center;padding-block:110px 60px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr minmax(320px,1.15fr) 1fr;gap:24px;align-items:center;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));position:relative;z-index:2}
-.h-left{padding-left:clamp(0px,5vw,90px)}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(340px,1.35fr) 1fr;gap:24px;align-items:center;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));position:relative;z-index:2}
+.h-left{padding-left:clamp(0px,4vw,70px)}
 .h-right{text-align:left}
 .hello{font-family:var(--hud);font-size:clamp(1.4rem,2.4vw,2.2rem);color:var(--cyan);font-weight:500;animation:fadeL 1s .2s both}
 .hero h1{font-family:var(--hud);font-weight:700;font-size:clamp(2.2rem,4.2vw,4.4rem);line-height:1;letter-spacing:.04em;margin-top:6px;text-shadow:0 0 30px rgba(22,200,245,.15);animation:fadeL 1s .35s both}
@@ -129,7 +129,7 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 .typed{margin-top:22px;font-family:var(--hud);font-size:clamp(.95rem,1.4vw,1.15rem);color:#9FB0C6;min-height:1.6em;animation:fadeL 1s .5s both}
 .typed .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.15em;background:var(--cyan);margin-left:4px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.big-word{margin-top:22px;font-family:var(--hud);font-weight:900;font-size:clamp(2.2rem,4.4vw,4.4rem);animation:fadeR 1s .45s both;color:var(--cyan);letter-spacing:.08em;text-shadow:0 0 24px var(--glow),0 0 60px rgba(22,200,245,.2)}
+.big-word{margin-top:22px;font-family:var(--hud);font-weight:900;font-size:clamp(2rem,3.3vw,3.6rem);animation:fadeR 1s .45s both;color:var(--cyan);letter-spacing:.08em;text-shadow:0 0 24px var(--glow),0 0 60px rgba(22,200,245,.2)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .btn{font-family:var(--hud);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:1px solid var(--cyan);color:var(--bg);background:var(--cyan);border-radius:4px;box-shadow:0 0 18px var(--glow);transition:transform .15s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 30px var(--glow)}
@@ -581,7 +581,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   function odraw(){
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;rot+=.004;
     ox.clearRect(0,0,OW,OH);
-    const R=Math.min(OW,OH)*.34,cx=OW/2,cy=OH/2,ay=rot+mx*1.2,axr=.35+my*.8,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(axr),sb=Math.sin(axr);
+    const R=Math.min(OW,OH)*.42,cx=OW/2,cy=OH/2,ay=rot+mx*1.2,axr=.35+my*.8,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(axr),sb=Math.sin(axr);
     const g=ox.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.5);g.addColorStop(0,'rgba(22,200,245,.10)');g.addColorStop(1,'rgba(22,200,245,0)');ox.fillStyle=g;ox.fillRect(0,0,OW,OH);
     ring(R*1.32,.28,rot*.6,[],.35);ring(R*1.18,.42,-rot*.9+1,[6,8],.28);ring(R*1.48,.18,rot*.4+2,[2,10],.22);
     for(const p of sph){let X=p[0]*ca-p[2]*sa,Z=p[0]*sa+p[2]*ca,Y=p[1]*cb-Z*sb;Z=p[1]*sb+Z*cb;
