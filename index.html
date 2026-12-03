@@ -155,6 +155,14 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 .social a:hover{color:var(--cyan);filter:drop-shadow(0 0 8px var(--glow))}
 .social svg{width:100%;height:100%;fill:currentColor}
 .creds .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.creds{padding-block:40px 0}
+.ccloud{position:relative;height:clamp(340px,42vw,480px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.bub{position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--hud);color:var(--cyan);border:1.5px solid rgba(22,200,245,.55);background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55),rgba(255,255,255,.08) 16%,rgba(60,80,110,.32) 44%,rgba(18,28,48,.6) 76%),radial-gradient(circle at 72% 82%,rgba(224,90,208,.35),transparent 52%);box-shadow:inset 0 0 18px rgba(22,200,245,.25),0 0 18px rgba(22,200,245,.15);will-change:transform,opacity;line-height:1.1;padding:6px;text-shadow:0 0 10px var(--glow);transition:filter .2s,box-shadow .2s}
+.bub.main{font-weight:700;border-color:rgba(22,200,245,.85)}
+.bub:not(.main){color:#7FCFE6}
+.bub:hover{filter:brightness(1.35);box-shadow:inset 0 0 22px rgba(22,200,245,.5),0 0 34px rgba(22,200,245,.55)}
+.bub small{display:block;font-size:.55em;color:#B9C6D8;letter-spacing:.06em;margin-top:3px;font-weight:500}
+.cc-hint{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--dim);text-align:center;margin-top:8px}
 .creds p.lede{color:#C3CEDD;max-width:56ch;font-size:1.05rem}
 @media (max-width:1000px){
   .hero-grid{grid-template-columns:1fr;text-align:left;gap:8px}
@@ -398,9 +406,10 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
 
 <section class="creds" id="certifications" style="scroll-margin-top:110px">
   <div class="wrap">
-    <div>
-      <div class="eyebrow">Credentials</div>
-      <p class="lede" style="margin-top:14px">Four ISO Lead Auditor certifications across security, privacy, AI and quality, backed by 10 years in audit, GRC and security operations.</p>
+    <div class="cc-wrap">
+      <h2 class="about-h"><span>MY</span> CERTIFICATIONS</h2>
+      <div class="ccloud" id="ccloud" aria-label="Certifications and frameworks"></div>
+      <p class="cc-hint">DRAG TO SPIN · BIG BUBBLES = CERTIFICATIONS</p>
     </div>
     <aside class="scan" aria-label="Lead auditor credentials">
       <div class="scanline" aria-hidden="true"></div>
@@ -720,6 +729,26 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
       (function step(t){const k=Math.min(1,(t-t0)/1400),v=end*(1-Math.pow(1-k,3));b.textContent=v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)})(t0);
     }),{threshold:.5});
     document.querySelectorAll('[data-count]').forEach(b=>co.observe(b));
+  }
+
+  /* certification bubble cloud */
+  const cc=document.getElementById('ccloud');
+  if(cc){
+    const items=[['ISO 27001','Lead Auditor',1],['ISO 27701','Lead Auditor',1],['ISO 42001','Lead Auditor',1],['ISO 9001','Lead Auditor',1],['CISM','Trained',1],['AWS SCS','Pursuing',1],['ISO 20000-1','',0],['DPDPA','',0],['SoA','',0],['TPRM','',0],['BC / DR','',0],['Drata','',0],['CrowdStrike','',0],['Datadog','',0],['Intune','',0],['AWS','',0],['Azure','',0],['KnowBe4','',0],['JIRA','',0],['ISMS','',0]];
+    const n=items.length,B=items.map((it,k)=>{const y=1-2*(k+.5)/n,r=Math.sqrt(1-y*y),a=k*2.39996;const el=document.createElement('div');el.className='bub'+(it[2]?' main':'');el.innerHTML=it[0]+(it[1]?'<small>'+it[1]+'</small>':'');cc.appendChild(el);return{el:el,x:Math.cos(a)*r,y:y,z:Math.sin(a)*r,s:it[2]?1:.74}});
+    let ry=0,rx=-.25,vy=.004,drag=null;
+    cc.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};try{cc.setPointerCapture(e.pointerId)}catch(_){};cc.style.cursor='grabbing'});
+    cc.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-drag.x)*.0009;rx=Math.max(-1,Math.min(1,rx+(e.clientY-drag.y)*.003));drag={x:e.clientX,y:e.clientY}});
+    const endDrag=()=>{drag=null;cc.style.cursor='grab'};cc.addEventListener('pointerup',endDrag);cc.addEventListener('pointercancel',endDrag);
+    (function spin(){
+      ry+=vy;if(!drag)vy+=(.004-vy)*.02;
+      const W=cc.clientWidth,H=cc.clientHeight,m=Math.min(W,H),R=m*.36,base=m*.25,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+      for(const b of B){let X=b.x*cy-b.z*sy,Z=b.x*sy+b.z*cy;const Y=b.y*cx-Z*sx;Z=b.y*sx+Z*cx;const p=1/(1.9-Z*.6),size=base*b.s*p;
+        b.el.style.width=b.el.style.height=size+'px';b.el.style.fontSize=(size*.14)+'px';
+        b.el.style.transform='translate('+(X*R*p*1.3-size/2)+'px,'+(Y*R*p-size/2)+'px)';
+        b.el.style.zIndex=String(Math.round((Z+1)*100));b.el.style.opacity=String(.35+.65*(Z+1)/2)}
+      if(!reduce)requestAnimationFrame(spin);
+    })();
   }
 
   /* copy buttons */
