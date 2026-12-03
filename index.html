@@ -74,22 +74,62 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:flex-start;
 .badge{display:flex;align-items:center;gap:10px;text-decoration:none}
 .badge b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--hud);font-size:.9rem;color:var(--bg);background:var(--cyan);box-shadow:0 0 18px var(--glow)}
 .badge span{font-family:var(--hud);font-weight:700;color:var(--cyan);letter-spacing:.08em}
-nav.top ul{list-style:none;margin:0;padding:0;display:grid;justify-items:end;gap:6px}
+nav.top .wrap{max-width:none;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));align-items:center}
+nav.top ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(20px,4vw,72px)}
+nav.top ul a{font-size:.86rem!important}
 nav.top ul a{font-family:var(--hud);font-size:.78rem;letter-spacing:.14em;color:#B9C6D8;text-decoration:none;text-transform:uppercase;transition:color .2s,text-shadow .2s}
 nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--glow)}
 .resume-tab{position:fixed;right:20px;bottom:40px;z-index:40;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--hud);letter-spacing:.35em;font-size:.78rem;color:var(--muted);text-decoration:none}
 .resume-tab:hover{color:var(--cyan)}
 @media (max-width:720px){nav.top ul{display:none}.resume-tab{display:none}}
 
-/* hero */
-.hero{min-height:min(100svh,880px);display:grid;align-items:center;padding-block:140px 80px}
-.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
-.hello{font-family:var(--hud);font-size:clamp(1.4rem,3vw,2.2rem);color:var(--cyan);font-weight:500}
-.hero h1{font-family:var(--hud);font-weight:900;font-size:clamp(2.6rem,7.5vw,5.4rem);line-height:1.02;letter-spacing:.03em;margin-top:6px;text-shadow:0 0 30px rgba(22,200,245,.15)}
-.typed{margin-top:22px;font-family:var(--hud);font-size:clamp(1rem,2.2vw,1.35rem);color:#C9D5E6;min-height:1.6em}
+/* hero: name left · animated orb centre · cycling role right */
+.hero{min-height:min(100svh,980px);display:grid;align-items:center;padding-block:110px 60px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr minmax(320px,1.15fr) 1fr;gap:24px;align-items:center;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));position:relative;z-index:2}
+.h-left{padding-left:clamp(0px,5vw,90px)}
+.h-right{text-align:left}
+.hello{font-family:var(--hud);font-size:clamp(1.4rem,2.4vw,2.2rem);color:var(--cyan);font-weight:500;animation:fadeL 1s .2s both}
+.hero h1{font-family:var(--hud);font-weight:700;font-size:clamp(2.2rem,4.2vw,4.4rem);line-height:1;letter-spacing:.04em;margin-top:6px;text-shadow:0 0 30px rgba(22,200,245,.15);animation:fadeL 1s .35s both}
+.sub-role{font-family:var(--hud);font-size:clamp(1.2rem,2.2vw,2.1rem);color:#E6EEF8;animation:fadeR 1s .3s both}
+.big-word{white-space:nowrap}
+.h-mid{position:relative;aspect-ratio:1;width:100%;max-width:640px;justify-self:center;max-height:72vh}
+#orb{position:absolute;inset:0;width:100%;height:100%}
+.core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.core svg{width:24%;filter:drop-shadow(0 0 28px var(--glow));animation:float 5s ease-in-out infinite}
+.core .halo{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(22,200,245,.28),transparent 70%);animation:pulse 3.2s ease-in-out infinite}
+.hero-floor{position:absolute;left:0;right:0;bottom:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(22,200,245,.35),transparent);z-index:1}
+.side-glow{position:absolute;right:-180px;top:20%;width:420px;height:520px;border-radius:50%;background:radial-gradient(rgba(22,200,245,.22),transparent 65%);z-index:0;pointer-events:none}
+.shape{position:absolute;z-index:1;pointer-events:none;opacity:.35;border:2px solid var(--cyan-2)}
+.shape.sq{width:56px;height:56px;right:13%;top:14%;transform:rotate(12deg);animation:drift1 14s ease-in-out infinite}
+.shape.ring{width:110px;height:40px;border-radius:50%;right:22%;top:28%;animation:drift2 12s ease-in-out infinite}
+.shape.dia{width:30px;height:30px;right:9%;bottom:24%;transform:rotate(45deg);background:rgba(10,134,184,.25);border:0;animation:drift2 10s ease-in-out infinite}
+.shape.tri{width:0;height:0;border:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:44px solid rgba(10,134,184,.35);left:14%;bottom:26%;animation:drift1 16s ease-in-out infinite}
+.shape.arc{width:120px;height:120px;border-radius:50%;border-color:transparent transparent var(--cyan-2) var(--cyan-2);left:5%;top:38%;animation:spin 30s linear infinite}
+.sha{position:absolute;left:28px;bottom:16%;font-family:var(--hud);font-size:.7rem;letter-spacing:.3em;color:#1E3550;z-index:1}
+@keyframes float{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
+@keyframes pulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes drift1{0%,100%{translate:0 0}50%{translate:-14px 18px}}
+@keyframes drift2{0%,100%{translate:0 0}50%{translate:16px -12px}}
+@keyframes fadeL{from{opacity:0;transform:translateX(-30px)}}
+@keyframes fadeR{from{opacity:0;transform:translateX(30px)}}
+.social{position:fixed;left:max(22px,env(safe-area-inset-left,0px));bottom:48px;z-index:40;display:grid;gap:34px}
+.social a{color:#C9D5E6;display:block;width:30px;height:30px;transition:color .2s,filter .2s}
+.social a:hover{color:var(--cyan);filter:drop-shadow(0 0 8px var(--glow))}
+.social svg{width:100%;height:100%;fill:currentColor}
+.creds .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.creds p.lede{color:#C3CEDD;max-width:56ch;font-size:1.05rem}
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;text-align:left;gap:8px}
+  .h-left{padding-left:0}
+  .h-mid{max-width:380px;order:3}
+  .h-right{order:2}
+  .creds .wrap{grid-template-columns:1fr}
+}
+@media (max-width:720px){.social,.sha{display:none}}
+.typed{margin-top:22px;font-family:var(--hud);font-size:clamp(.95rem,1.4vw,1.15rem);color:#9FB0C6;min-height:1.6em;animation:fadeL 1s .5s both}
 .typed .cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.15em;background:var(--cyan);margin-left:4px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.big-word{margin-top:10px;font-family:var(--hud);font-weight:900;font-size:clamp(2.2rem,6vw,4.2rem);color:var(--cyan);letter-spacing:.08em;text-shadow:0 0 24px var(--glow),0 0 60px rgba(22,200,245,.2)}
+.big-word{margin-top:22px;font-family:var(--hud);font-weight:900;font-size:clamp(2.2rem,4.4vw,4.4rem);animation:fadeR 1s .45s both;color:var(--cyan);letter-spacing:.08em;text-shadow:0 0 24px var(--glow),0 0 60px rgba(22,200,245,.2)}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .btn{font-family:var(--hud);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:1px solid var(--cyan);color:var(--bg);background:var(--cyan);border-radius:4px;box-shadow:0 0 18px var(--glow);transition:transform .15s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 30px var(--glow)}
@@ -247,17 +287,45 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
 </nav>
 <a class="resume-tab" href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener">LINKEDIN ↗</a>
 
+<div class="social" aria-label="Contact links">
+  <a href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+  <a href="#contact" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm.8 2 8.2 6 8.2-6v-.1H3.8Z"/></svg></a>
+  <a href="#contact" aria-label="Phone"><svg viewBox="0 0 24 24"><path d="M6.6 2.5c.5 0 .9.3 1.1.7l1.6 3.8c.2.5.1 1-.3 1.4L7.3 10a12.5 12.5 0 0 0 6.7 6.7l1.6-1.7c.4-.4.9-.5 1.4-.3l3.8 1.6c.4.2.7.6.7 1.1V20c0 .8-.7 1.5-1.5 1.5C10.6 21.5 2.5 13.4 2.5 4c0-.8.7-1.5 1.5-1.5Z"/></svg></a>
+</div>
+
 <header class="hero" id="top">
-  <div class="wrap">
-    <div>
+  <div class="side-glow" aria-hidden="true"></div>
+  <span class="shape sq" aria-hidden="true"></span><span class="shape ring" aria-hidden="true"></span><span class="shape dia" aria-hidden="true"></span><span class="shape tri" aria-hidden="true"></span><span class="shape arc" aria-hidden="true"></span>
+  <div class="hero-floor" aria-hidden="true"></div>
+  <div class="sha" aria-hidden="true">SHA-256 VERIFIED</div>
+  <div class="hero-grid">
+    <div class="h-left">
       <div class="hello">Hello! I'm</div>
-      <h1>VIJAYAKUMAR B</h1>
+      <h1>VIJAYAKUMAR<br>B</h1>
       <div class="typed" aria-live="polite"><span id="typed">Senior Compliance Auditor</span><span class="cur" aria-hidden="true"></span></div>
-      <div class="big-word">AUDITOR</div>
+    </div>
+    <div class="h-mid" aria-hidden="true">
+      <canvas id="orb"></canvas>
+      <div class="core"><span class="halo"></span>
+        <svg viewBox="0 0 64 74"><defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE0FF"/><stop offset="1" stop-color="#0A3D6B"/></linearGradient></defs><path d="M32 2 60 12v22c0 19-12 31-28 38C16 65 4 53 4 34V12Z" fill="url(#sg2)" opacity=".92"/><path d="M32 2 60 12v22c0 19-12 31-28 38Z" fill="#fff" opacity=".08"/><path d="m20 37 8 8 16-17" fill="none" stroke="#0A0E16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="sub-role">GRC &amp; Cloud Security</div>
+      <div class="big-word" id="word">AUDITOR</div>
       <div class="cta">
         <a class="btn" href="#contact">Get in touch</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/vijayakumarinfosec/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
+    </div>
+  </div>
+</header>
+
+<section class="creds">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Credentials</div>
+      <p class="lede" style="margin-top:14px">Four ISO Lead Auditor certifications across security, privacy, AI and quality, backed by 10 years in audit, GRC and security operations.</p>
     </div>
     <aside class="scan" aria-label="Lead auditor credentials">
       <div class="scanline" aria-hidden="true"></div>
@@ -272,9 +340,9 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
       </ul>
     </aside>
   </div>
-</header>
+</section>
 
-<div class="stats" aria-label="Key figures">
+<div class="stats" aria-label="Key figures" style="margin-top:60px">
   <div class="wrap">
     <div class="stat rv"><b data-count="10">10</b><span>years across GRC, audit and security</span></div>
     <div class="stat rv"><b data-count="4">4</b><span>ISO Lead Auditor certifications</span></div>
@@ -497,6 +565,32 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     })();
   }
   if(reduce)startTyping();
+
+  /* big word: scramble-decode cycle */
+  const wEl=document.getElementById('word'),wordsBig=['AUDITOR','ASSESSOR','STRATEGIST','IMPLEMENTER'],glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
+  let wi=0;
+  function scramble(to){let f=0;const n=18;(function s(){f++;wEl.textContent=to.split('').map((ch,k)=>k<to.length*f/n?ch:glyph[Math.floor(Math.random()*glyph.length)]).join('');if(f<n)requestAnimationFrame(()=>setTimeout(s,30))})()}
+  if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi])},3200);
+
+  /* centre orb: rotating 3D node sphere with orbit rings, follows the mouse */
+  const oc=document.getElementById('orb'),ox=oc.getContext('2d');let OW,OH,mx=0,my=0,tx=0,ty=0,rot=0;
+  const N=320,sph=[];for(let k=0;k<N;k++){const y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),a=k*2.39996;sph.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+  function osize(){const d=Math.min(devicePixelRatio||1,2),b=oc.getBoundingClientRect();OW=b.width;OH=b.height;oc.width=OW*d;oc.height=OH*d;ox.setTransform(d,0,0,d,0,0)}
+  addEventListener('mousemove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+  function ring(R,tilt,spin,dash,alpha){ox.save();ox.translate(OW/2,OH/2);ox.rotate(spin);ox.scale(1,tilt);ox.beginPath();ox.arc(0,0,R,0,Math.PI*2);ox.setLineDash(dash);ox.strokeStyle='rgba(22,200,245,'+alpha+')';ox.lineWidth=1.4;ox.stroke();ox.restore()}
+  function odraw(){
+    mx+=(tx-mx)*.05;my+=(ty-my)*.05;rot+=.004;
+    ox.clearRect(0,0,OW,OH);
+    const R=Math.min(OW,OH)*.34,cx=OW/2,cy=OH/2,ay=rot+mx*1.2,axr=.35+my*.8,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(axr),sb=Math.sin(axr);
+    const g=ox.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.5);g.addColorStop(0,'rgba(22,200,245,.10)');g.addColorStop(1,'rgba(22,200,245,0)');ox.fillStyle=g;ox.fillRect(0,0,OW,OH);
+    ring(R*1.32,.28,rot*.6,[],.35);ring(R*1.18,.42,-rot*.9+1,[6,8],.28);ring(R*1.48,.18,rot*.4+2,[2,10],.22);
+    for(const p of sph){let X=p[0]*ca-p[2]*sa,Z=p[0]*sa+p[2]*ca,Y=p[1]*cb-Z*sb;Z=p[1]*sb+Z*cb;
+      const s=1.6/(2.6-Z),px=cx+X*R*s,py=cy+Y*R*s,depth=(Z+1)/2;
+      ox.fillStyle='rgba(22,200,245,'+(.12+depth*.75)+')';ox.beginPath();ox.arc(px,py,.6+depth*1.8,0,7);ox.fill()}
+    const sat=rot*2.2;for(let k=0;k<3;k++){const a=sat+k*2.09,px=cx+Math.cos(a)*R*1.32,py=cy+Math.sin(a)*R*1.32*.28;ox.fillStyle='#16C8F5';ox.shadowColor='#16C8F5';ox.shadowBlur=14;ox.beginPath();ox.arc(px,py,3.2,0,7);ox.fill();ox.shadowBlur=0}
+    if(!reduce)requestAnimationFrame(odraw);
+  }
+  osize();odraw();addEventListener('resize',osize);
 
   /* particle network */
   const c=document.getElementById('net'),x=c.getContext('2d');let W,H,pts=[];
