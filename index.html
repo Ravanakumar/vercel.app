@@ -84,7 +84,7 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 @media (max-width:720px){nav.top ul{display:none}.resume-tab{display:none}}
 
 /* hero: name left · animated orb centre · cycling role right */
-.hero{min-height:min(100svh,980px);display:grid;align-items:center;padding-block:110px 60px;overflow:hidden}
+.hero{min-height:min(100svh,980px);display:grid;align-items:center;padding-block:110px 60px;overflow:visible}
 .hero-grid{display:grid;grid-template-columns:1fr minmax(340px,1.35fr) 1fr;gap:24px;align-items:center;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));position:relative;z-index:2}
 .h-left{padding-left:clamp(0px,4vw,70px)}
 .h-right{text-align:left}
@@ -115,6 +115,24 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--cyan);text-shadow:0 0 10px var(--
 #ava.raise #brows{transform:translateY(-8px)}
 #ava #body{transform-box:view-box;transform-origin:200px 460px;animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scaleY(1.018)}}
+#ava.shut .lid{animation:none;transform:scaleY(1)}
+#ava #feat>path:last-child{transform-box:fill-box;transform-origin:center;transition:transform .35s}
+#ava.smirk #feat>path:last-child{transform:rotate(-9deg) translate(5px,-2px) scaleX(1.08)}
+.h-mid{will-change:transform,opacity}
+.about-grid{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:56px;align-items:start}
+.about-h{font-family:var(--hud);font-weight:700;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:.14em;margin-bottom:26px}
+.about-h span{color:var(--cyan);text-shadow:0 0 18px var(--glow)}
+.pframe{position:sticky;top:110px;aspect-ratio:1;border:1.5px solid var(--cyan);border-radius:14px;overflow:hidden;background:#0E1522;box-shadow:0 0 40px rgba(22,200,245,.35),0 0 90px rgba(22,200,245,.12)}
+.pframe img{width:100%;height:100%;object-fit:cover;display:block}
+.pframe::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(22,200,245,.05) 0 2px,transparent 2px 4px);pointer-events:none}
+.pframe .pc{position:absolute;width:24px;height:24px;border-color:var(--cyan);border-style:solid;z-index:3}
+.pframe .c1{left:10px;top:10px;border-width:2px 0 0 2px}.pframe .c2{right:10px;top:10px;border-width:2px 2px 0 0}
+.pframe .c3{left:10px;bottom:10px;border-width:0 0 2px 2px}.pframe .c4{right:10px;bottom:10px;border-width:0 2px 2px 0}
+.pframe .scanline{z-index:2}
+.pframe .ptag{position:absolute;left:12px;bottom:12px;z-index:3;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--ok);background:rgba(10,14,22,.7);padding:4px 8px;border-radius:4px}
+.pf{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.js .rv.pf.pre{opacity:0;transform:translateX(-60px) scale(.92)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}.pframe{position:relative;top:0;max-width:300px}}
 .badge b{border:2px solid var(--cyan)}
 .core .halo{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(22,200,245,.28),transparent 70%);animation:pulse 3.2s ease-in-out infinite}
 .hero-floor{position:absolute;left:0;right:0;bottom:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(22,200,245,.35),transparent);z-index:1}
@@ -411,11 +429,14 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
 
 <main>
 <section class="sec about" id="about">
-  <div class="wrap">
-    <div class="sec-head"><div class="eyebrow">About</div></div>
+  <div class="wrap about-grid">
+    <div class="pframe rv pf" id="pframe"><img src="photo.jpg" alt="Vijayakumar B" onerror="this.style.display='none'"><span class="scanline"></span><span class="pc c1"></span><span class="pc c2"></span><span class="pc c3"></span><span class="pc c4"></span><span class="ptag">IDENTITY VERIFIED</span></div>
+    <div>
+    <h2 class="about-h"><span>ABOUT</span> ME</h2>
     <p class="lit-text">A <span class="hl">GRC, Cloud Security &amp; AI Governance auditor</span> with 10 years of hands-on experience turning ISO controls into <span class="hl">evidence that holds up at audit</span>.</p>
     <p class="lit-text">I lead ISO 27001:2022 integrated internal audits across global operations, drive non-conformities to verified closure, and automate control evidence with <span class="hl">Drata, CrowdStrike, Datadog and Intune</span>.</p>
     <p class="lit-text">Having worked inside a certification body, I know how auditors read evidence, and I build compliance programmes that are <span class="hl">practical, measurable and ready for certification</span>.</p>
+    </div>
   </div>
 </section>
 
@@ -628,10 +649,10 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   const wEl=document.getElementById('word'),wordsBig=['AUDITOR','ASSESSOR','STRATEGIST','IMPLEMENTER'],glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
   let wi=0;
   function scramble(to){let f=0;const n=18;(function s(){f++;wEl.textContent=to.split('').map((ch,k)=>k<to.length*f/n?ch:glyph[Math.floor(Math.random()*glyph.length)]).join('');if(f<n)requestAnimationFrame(()=>setTimeout(s,30))})()}
-  if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi]);if(ava){ava.classList.add('raise');setTimeout(()=>ava.classList.remove('raise'),900)}},3200);
+  if(!reduce)setInterval(()=>{wi=(wi+1)%wordsBig.length;scramble(wordsBig[wi]);if(ava){const m=wi%3;if(m===0){ava.classList.add('raise');setTimeout(()=>ava.classList.remove('raise'),900)}else if(m===1){nod=1;ava.classList.add('shut');setTimeout(()=>{nod=0;ava.classList.remove('shut')},1500)}else{ava.classList.add('smirk','raise');setTimeout(()=>ava.classList.remove('smirk','raise'),1600)}}},3200);
 
   /* centre orb: rotating 3D node sphere with orbit rings, follows the mouse */
-  const ava=document.getElementById('ava'),avHead=document.getElementById('head'),avFeat=document.getElementById('feat'),avIris=[...document.querySelectorAll('#ava .iris')];
+  const ava=document.getElementById('ava'),avHead=document.getElementById('head'),avFeat=document.getElementById('feat'),avIris=[...document.querySelectorAll('#ava .iris')];let nod=0,pz=0;
   const oc=document.getElementById('orb'),ox=oc.getContext('2d');let OW,OH,mx=0,my=0,tx=0,ty=0,rot=0;
   const N=320,sph=[];for(let k=0;k<N;k++){const y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),a=k*2.39996;sph.push([Math.cos(a)*r,y,Math.sin(a)*r])}
   function osize(){const d=Math.min(devicePixelRatio||1,2),b=oc.getBoundingClientRect();OW=b.width;OH=b.height;oc.width=OW*d;oc.height=OH*d;ox.setTransform(d,0,0,d,0,0)}
@@ -639,7 +660,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
   function ring(R,tilt,spin,dash,alpha){ox.save();ox.translate(OW/2,OH/2);ox.rotate(spin);ox.scale(1,tilt);ox.beginPath();ox.arc(0,0,R,0,Math.PI*2);ox.setLineDash(dash);ox.strokeStyle='rgba(22,200,245,'+alpha+')';ox.lineWidth=1.4;ox.stroke();ox.restore()}
   function odraw(){
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;rot+=.004;
-    if(avHead){const ix=mx+Math.sin(rot*2.5)*.12,iy=my;avHead.setAttribute('transform','rotate('+(ix*12)+' 200 300) translate('+(ix*6)+' '+(iy*4)+')');avFeat.setAttribute('transform','translate('+(ix*18)+' '+(iy*12)+')');avIris.forEach(g=>g.setAttribute('transform','translate('+(ix*8)+' '+(iy*6)+')'))}
+    if(avHead){pz+=(nod-pz)*.08;const ix=mx+Math.sin(rot*2.5)*.12,iy=my+pz*.9;avHead.setAttribute('transform','rotate('+(ix*12+pz*7)+' 200 300) translate('+(ix*6)+' '+(iy*4+pz*12)+')');avFeat.setAttribute('transform','translate('+(ix*18)+' '+(iy*12)+')');avIris.forEach(g=>g.setAttribute('transform','translate('+(ix*8)+' '+(iy*6)+')'))}
     ox.clearRect(0,0,OW,OH);
     const R=Math.min(OW,OH)*.42,cx=OW/2,cy=OH/2,ay=rot+mx*1.2,axr=.35+my*.8,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(axr),sb=Math.sin(axr);
     const g=ox.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.5);g.addColorStop(0,'rgba(22,200,245,.10)');g.addColorStop(1,'rgba(22,200,245,0)');ox.fillStyle=g;ox.fillRect(0,0,OW,OH);
@@ -671,6 +692,7 @@ footer .wrap{padding-block:24px;font-family:var(--mono);font-size:.74rem;color:v
     const h=document.documentElement.scrollHeight-innerHeight;prog.style.height=(h>0?scrollY/h*100:0)+'%';
     let cur='';for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a.getAttribute('href')}
     links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur));
+    const hm=document.querySelector('.h-mid');if(hm&&!reduce){const p=Math.min(1,scrollY/(innerHeight*.9));hm.style.transform='translateY('+(scrollY*.5)+'px) scale('+(1-.28*p)+')';hm.style.opacity=String(1-.8*p)}
     litText();
   }
 
